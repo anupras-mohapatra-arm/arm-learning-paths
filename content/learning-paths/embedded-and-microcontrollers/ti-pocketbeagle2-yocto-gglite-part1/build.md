@@ -36,15 +36,14 @@ WORKDIR="$HOME/yocto-pocketbeagle2" \
 
 `--install-deps` uses `sudo apt-get` and enables `en_US.UTF-8`. `WORKDIR` selects a dedicated build tree. Use the same `WORKDIR` on subsequent runs to reuse downloads and shared state.
 
-The script checks that BitBake can create the sandboxes that it needs. Ubuntu 24.04 can restrict these by default. If the check fails, relax the restriction until the next reboot, then run the script again:
+The script checks that BitBake can create the sandboxes that it needs. Ubuntu 24.04 can restrict these by default. If the check fails, relax the restriction until the next reboot:
 
 ```bash
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 ```
-
 Don't run BitBake as root to get around this check.
 
-A successful configure-only run reports that parsing and requested task graphs passed. 
+After relaxing the restriction, run the script again. A successful configure-only run reports that parsing and requested task graphs passed. 
 
 Inspect the generated revisions and graphs:
 
