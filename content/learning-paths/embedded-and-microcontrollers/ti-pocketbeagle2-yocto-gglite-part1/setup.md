@@ -205,7 +205,7 @@ Each command should show the following:
 
 | Command | Expected result |
 | --- | --- |
-| `ip route` | A default route. With Internet sharing, it points to `192.168.7.1`. |
+| `ip route` | A default route, which points to `192.168.7.1` with internet sharing |
 | `resolvectl status` | At least one DNS server |
 | `timedatectl status` | The correct date and time, in UTC |
 | `ping -c 3 google.com` | Three replies and no packet loss |
