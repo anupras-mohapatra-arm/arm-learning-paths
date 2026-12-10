@@ -1,5 +1,5 @@
 ---
-title: "Prepare to connect PocketBeagle 2 to AWS IoT Greengrass"
+title: "Prepare to connect the PocketBeagle 2 to AWS IoT Greengrass"
 description: Understand how a PocketBeagle 2 Yocto image, Greengrass nucleus lite identity, and AWS IoT thing group enable cloud application deployment.
 weight: 2
 layout: "learningpathall"
@@ -11,10 +11,11 @@ A PocketBeagle 2 can receive applications pushed from the cloud. However, it req
 
 The host computer is an Ubuntu 24.04 Linux computer that builds the image and connects to the board over USB. You'll run AWS commands on the host.
 
-The project has four parts:
+The project has five parts:
 
 - Build a Yocto Linux image that includes Greengrass nucleus lite, and write it to a microSD card.
-- Boot the board and connect it to the host computer over USB, with outbound Internet access.
+- Boot the board and connect it to the host computer over USB.
+- Give the board outbound internet access.
 - Create the AWS IoT identity for the board and connect it to AWS as a Greengrass core device.
 - Publish a Hello World component, deploy it to a thing group, and confirm in the board journal that it runs.
 
@@ -31,7 +32,8 @@ The tasks progress from preparing the image to validating a cloud deployment:
 | Stage | Where you work | Result |
 | --- | --- | --- |
 | Build | Host computer | Bootable microSD image with Greengrass nucleus lite |
-| Boot and connect | PocketBeagle 2 and host computer | SSH and outbound Internet access |
+| Boot and connect | PocketBeagle 2 and host computer | SSH access over USB |
+| Connect to the internet | PocketBeagle 2 and host computer | Outbound access to AWS |
 | Provision | Host computer, AWS, and board | Unique certificate, IoT thing, and connected core device |
 | Publish | Host computer and AWS | Versioned Hello World component |
 | Deploy | Host computer, AWS, and board | Thing group deployment and observed application output |

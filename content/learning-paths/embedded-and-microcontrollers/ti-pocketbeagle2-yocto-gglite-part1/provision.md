@@ -1,7 +1,7 @@
 ---
 title: "Register and provision the Greengrass core device"
 description: Create an AWS IoT thing and device certificate for PocketBeagle 2, install them with a Greengrass nucleus lite configuration, and confirm the board appears as a healthy core device.
-weight: 5
+weight: 6
 layout: "learningpathall"
 ---
 

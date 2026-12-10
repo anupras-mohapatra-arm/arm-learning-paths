@@ -1,7 +1,7 @@
 ---
 title: "Create and publish the Hello World component"
 description: Create a Hello World component recipe and publish it as a private component version that you can deploy to PocketBeagle 2 with AWS IoT Greengrass nucleus lite.
-weight: 6
+weight: 7
 layout: "learningpathall"
 ---
 

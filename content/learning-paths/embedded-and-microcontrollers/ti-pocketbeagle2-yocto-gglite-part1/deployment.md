@@ -1,7 +1,7 @@
 ---
 title: "Deploy to the thing group and verify Hello World"
 description: Deploy the Hello World component to PocketBeagle 2 through an AWS IoT thing group and verify execution in the device journal.
-weight: 7
+weight: 8
 layout: "learningpathall"
 ---
 

@@ -113,4 +113,4 @@ The folder contains the disk image, `pocketbeagle2-dev-image-pocketbeagle2.rootf
 
 You've built the Yocto image for the PocketBeagle 2. You have a record of its upstream layer revisions. 
 
-Next, you'll write the image to a card and verify the network connection of the board.
+Next, you'll write the image to a card, boot the board, and verify the USB connection.
