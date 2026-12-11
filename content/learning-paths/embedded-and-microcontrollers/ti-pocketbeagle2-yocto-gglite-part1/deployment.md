@@ -57,6 +57,7 @@ To create a deployment in the console:
 3. Select `PocketBeagleDevices`.
 4. Add version `1.0.1` of `com.arm.HelloGreengrassLiteWorld`. 
 5. Review the target and component version, then select **Deploy**. 
+6. Select **Actions**, then select **Download as JSON** to download deployment information in JSON format. This includes the deployment ID.
 
 Keep the deployment ID for use in subsequent commands. The deployment contains only the Hello World component because the Greengrass nucleus lite runtime is already installed in the image.
 
