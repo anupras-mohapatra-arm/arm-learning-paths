@@ -33,7 +33,7 @@ The tasks progress from preparing the image to validating a cloud deployment:
 | --- | --- | --- |
 | Build | Host computer | Bootable microSD image with Greengrass nucleus lite |
 | Boot and connect | PocketBeagle 2 and host computer | SSH access over USB |
-| Connect to the internet | PocketBeagle 2 and host computer | Outbound access to AWS |
+| Connect to the internet | PocketBeagle 2 and host computer | Outbound internet access to AWS |
 | Provision | Host computer, AWS, and board | Unique certificate, IoT thing, and connected core device |
 | Publish | Host computer and AWS | Versioned Hello World component |
 | Deploy | Host computer, AWS, and board | Thing group deployment and observed application output |
