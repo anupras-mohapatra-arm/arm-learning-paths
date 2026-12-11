@@ -106,7 +106,7 @@ services:
       iotDataEndpoint: "YOUR_IOT_DATA_ENDPOINT-ats.iot.us-east-1.amazonaws.com"
       iotCredEndpoint: "YOUR_IOT_CRED_ENDPOINT.credentials.iot.us-east-1.amazonaws.com"
 ```
-The Region, endpoints, and role alias are your own values. The `{{config_dir}}` and `{{nucleus_component}}` are placeholders that you need to change.
+The Region, endpoints, and role alias are your own values that don't need to be replaced. The `{{config_dir}}` and `{{nucleus_component}}` are placeholders that you need to change.
 
 Replace `{{config_dir}}` with `/etc/greengrass`, the directory that holds the credentials on the board. Replace `{{nucleus_component}}` with `aws.greengrass.NucleusLite`, the name of the Greengrass nucleus lite service.
 
@@ -124,7 +124,7 @@ The `grep` command prints nothing when no placeholders remain.
 
 Before you finalize the Greengrass configuration, check the identity of the device in the AWS IoT console. Note the thing name, Region, data endpoint, credential provider endpoint, and role alias in `config.yaml`. In the console, find the role alias under **Security > Role aliases** and record its IAM role name. This helps if token exchange fails later. The inline Hello World component doesn't need an S3 permissions policy.
 
-Under **Security > Certificates**, confirm that the device certificate is **ACTIVE**. Ensure that it's attached to this thing and has the generated IoT policy attached. The policy needs to allow the device IoT and Greengrass communication, and `iot:AssumeRoleWithCertificate` on the role alias Amazon Resource Name (ARN). The IAM role needs to trust `credentials.iot.amazonaws.com`. To troubleshoot each association, see the [Greengrass nucleus lite provisioning guide](https://github.com/aws-greengrass/aws-greengrass-lite/blob/v2.6.0/docs/Provisioning.md).
+Under **Security > Certificates**, confirm that the device certificate is **ACTIVE**. Ensure that it's attached to this thing and has the generated IoT policy attached. The policy needs to allow the device IoT and Greengrass communication. It also needs to allow `iot:AssumeRoleWithCertificate` on the role alias Amazon Resource Name (ARN). The IAM role needs to trust `credentials.iot.amazonaws.com`. To troubleshoot each association, see the [Greengrass nucleus lite provisioning guide](https://github.com/aws-greengrass/aws-greengrass-lite/blob/v2.6.0/docs/Provisioning.md).
 
 ## Finalize the Greengrass configuration
 
@@ -199,7 +199,7 @@ The output is similar to:
 
 The output format depends on your AWS CLI output setting.
 
-In the AWS IoT console, the device appears under **Greengrass devices > Core devices** with a healthy status. An IoT thing alone doesn't prove that the Greengrass runtime connected.
+In the AWS IoT console, the device appears under **Greengrass devices > Core devices** with a healthy status.
 
 If the device doesn't appear or isn't healthy, check the following items:
 

@@ -24,9 +24,9 @@ Ensure that the things list includes `MyPocketBeagle2` and that the group has no
 A new deployment to the same target replaces the previous component selection of that target. Keep any components that you still need. For more information, see [Create deployments](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html) in the AWS documentation.
 {{% /notice %}}
 
-Create a deployment document targeting the group ARN, rather than the individual thing ARN. You can use either the AWS CLI or the console.
+Create a deployment document targeting the group ARN rather than the individual thing ARN. You can use either the AWS CLI or the console.
 
-To create a deployment using the CLI, run:
+To create a deployment using the CLI and obtain the deployment ID, run:
 
 ```bash
 python3 - <<'PYTHON'
@@ -50,7 +50,7 @@ export DEPLOYMENT_ID=$(aws greengrassv2 create-deployment \
 printf '%s\n' "$DEPLOYMENT_ID"
 ```
 
-To create a deployment in the console:
+To create a deployment in the console and obtain the deployment ID:
 
 1. Select **Greengrass devices**, then select **Deployments** and **Create**.
 2. Select **Thing group**.

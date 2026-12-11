@@ -7,7 +7,7 @@ layout: "learningpathall"
 
 ## Build an Arm edge device that receives cloud deployments
 
-A PocketBeagle 2 can receive applications pushed from the cloud. However, it requires a Linux image that includes the AWS IoT Greengrass runtime and an identity that AWS recognizes. You can set up both, then send a Hello World application from AWS to the board and watch it run.
+A PocketBeagle 2 can receive applications that are pushed from the cloud. However, it requires a Linux image that includes the AWS IoT Greengrass runtime and an identity that AWS recognizes. You can set up both, then send a Hello World application from AWS to the board and watch it run.
 
 The host computer is an Ubuntu 24.04 Linux computer that builds the image and connects to the board over USB. You'll run AWS commands on the host.
 
@@ -23,7 +23,7 @@ At the end, the board takes deployments from AWS. You'll have a repeatable proce
 
 PocketBeagle 2 uses a Texas Instruments AM6254 processor with Arm Cortex-A53 application cores. The image targets 64-bit Linux on those cores. It doesn't target the original PocketBeagle, and the application doesn't run on the microcontrollers of the board.
 
-Greengrass nucleus lite is a device runtime for constrained Linux devices. It implements a subset of the Java-based Greengrass nucleus. The Hello World component is a generic component with a shell lifecycle and no IPC dependencies. This suits the nucleus lite runtime.
+Greengrass nucleus lite is a device runtime for constrained Linux devices. It implements a subset of the Java-based Greengrass nucleus. The Hello World component is a generic component. The component has a shell lifecycle and no inter-process communication (IPC) dependencies. This suits the nucleus lite runtime.
 
 ## Understand the workflow
 
@@ -34,9 +34,9 @@ The tasks progress from preparing the image to validating a cloud deployment:
 | Build | Host computer | Bootable microSD image with Greengrass nucleus lite |
 | Boot and connect | PocketBeagle 2 and host computer | SSH access over USB |
 | Connect to the internet | PocketBeagle 2 and host computer | Outbound internet access to AWS |
-| Provision | Host computer, AWS, and board | Unique certificate, IoT thing, and connected core device |
+| Provision | Host computer, AWS, and PocketBeagle 2 | Unique certificate, IoT thing, and connected core device |
 | Publish | Host computer and AWS | Versioned Hello World component |
-| Deploy | Host computer, AWS, and board | Thing group deployment and observed application output |
+| Deploy | Host computer, AWS, and PocketBeagle 2 | Thing group deployment and observed application output |
 
 A thing is the AWS IoT identity of one board. A thing group is a deployment target containing one or more things. Group deployment refers to a Greengrass V2 deployment to an AWS IoT thing group. Each board retains its own identity and certificate.
 

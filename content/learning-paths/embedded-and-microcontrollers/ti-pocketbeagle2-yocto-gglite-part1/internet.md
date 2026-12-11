@@ -7,7 +7,7 @@ layout: "learningpathall"
 
 ## Provide outbound internet access
 
-USB SSH access doesn't give the board Internet access. You can use a USB Ethernet adapter on a USB port provided by a cape, an expansion board for the PocketBeagle 2. Alternatively, you can use internet sharing from the host computer. For an adapter, the image uses DHCP on conventional ethernet interfaces. Check `ip -br address`, `ip route`, and `resolvectl status` on the board.
+USB SSH access doesn't give the board Internet access. You can use a USB Ethernet adapter on a USB port that's provided by a cape, an expansion board for the PocketBeagle 2. Alternatively, you can use internet sharing from the host computer. For an adapter, the image uses DHCP on conventional ethernet interfaces. Check `ip -br address`, `ip route`, and `resolvectl status` on the board.
 
 ### Share the host computer connection
 
@@ -23,7 +23,7 @@ ip -br link show dev "$PB2_USB_IF"
 cat "/sys/class/net/$PB2_USB_IF/carrier"
 ```
 
-Expect `LOWER_UP` in the link flags, and a carrier value of `1`. An interface can be administratively `UP`, while its route still shows `linkdown`. In that state, restore the USB link before configuring IP routing or DNS lookups. For more information, see [Recover USB connectivity](/learning-paths/embedded-and-microcontrollers/ti-pocketbeagle2-yocto-gglite-part1/setup/#recover-usb-connectivity).
+Expect `LOWER_UP` in the link flags and `1` as the carrier value. An interface can be administratively `UP` even when its route still shows `linkdown`. In that state, restore the USB link before configuring IP routing or DNS lookups. For more information, see [Recover USB connectivity](/learning-paths/embedded-and-microcontrollers/ti-pocketbeagle2-yocto-gglite-part1/setup/#optional-recover-usb-connectivity).
 
 On the board as root, keep the bundled static address `192.168.7.2/24` and disable its DHCP server. Set the `192.168.7.1` address of the host computer as the gateway and DNS forwarder:
 

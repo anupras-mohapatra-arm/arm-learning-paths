@@ -9,7 +9,7 @@ layout: "learningpathall"
 
 After building the Yocto image for the PocketBeagle 2, write the image to the microSD card.
 
-With the microSD card in a card reader attached to the host computer, install `bmap-tools` and identify the card:
+With the microSD card in a card reader that's attached to the host computer, install `bmap-tools` and identify the card:
 
 ```bash
 sudo apt-get install bmap-tools
@@ -34,13 +34,13 @@ nvme0n1     476.9G KBG5AZNT512G LA KIOXIA
 Writing the image erases the selected device. Replace `/dev/sdX` with the entire microSD device rather than a partition. A card in a built-in slot usually appears as `/dev/mmcblk0` instead. Check its size and model before proceeding.
 {{% /notice %}}
 
-Ubuntu often mounts a card automatically. Unmount each partition that shows a mount point, replacing `sdX1` with the partition name:
+Ubuntu often mounts a card automatically. Unmount each partition that shows a mount point, replacing `/dev/sdX1` with the partition:
 
 ```bash
 sudo umount /dev/sdX1
 ```
 
-Change to the folder that holds the image and block map from earlier, then write the image to the card:
+Change to the folder that holds the image and block map, then write the image to the card:
 
 ```bash
 cd "$HOME/yocto-pocketbeagle2/build/deploy-ti/images/pocketbeagle2"
@@ -144,7 +144,12 @@ cat "/sys/class/net/$PB2_USB_IF/carrier"
 ping -c 3 192.168.7.2
 ```
 
-If you already configured the `pb2-usb-share` profile on the next page, reactivate it with `sudo nmcli connection up pb2-usb-share ifname "$PB2_USB_IF"` and check carrier again.
+If you already configured the `pb2-usb-share` profile, reactivate it:
+
+```bash
+sudo nmcli connection up pb2-usb-share ifname "$PB2_USB_IF"
+``` 
+Then, check carrier again.
 
 If carrier remains `0`, inspect the gadget service and USB enumeration before continuing. Reconnect the data cable and identify the interface again if it re-enumerates. Restart `pb2-usb-gadget.service` only from a separate debug UART. That restart disconnects both USB Ethernet and the USB serial console.
 
