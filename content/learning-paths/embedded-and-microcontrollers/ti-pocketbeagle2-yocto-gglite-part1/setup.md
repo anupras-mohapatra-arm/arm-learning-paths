@@ -154,4 +154,4 @@ If carrier is `1` but ping still fails, confirm that the board still has `192.16
 
 You've written the Yocto image to a microSD card, booted the PocketBeagle 2, and connected to it over USB Ethernet.
 
-Next, you'll give the board outbound internet access so it can reach AWS for Greengrass provisioning.
+Next, you'll give the board outbound internet access so that it can reach AWS for Greengrass provisioning.
